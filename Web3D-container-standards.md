@@ -22,9 +22,24 @@ When race is success with
 }
 ```
 If the race API encounters errors, you can post on `http://host.docker.internal:8000/race` with a body looks like this:
+```json
+{
+  "task_id": 1,
+  "status": "Failed",
+  "msg": "Your custom error message which will be displayed on the DEP page"
+}
 ```
-{}
+Or if you race succuss, you can update the race status with the same API:
+```json
+{
+  "task_id": 1,
+  "status": "Success",
+  "msg": "Race success"
+}
 ```
-you are ready to do whatever your container is designed to do.
+
+Now you are ready to do whatever your container is designed to do.
 
 After the job is finished, you need to call the `http://host.docker.internal:8000/complete?task_id={uint64}` API so that the contract is aware of the task completion.
+
+Then update the complete status by posting to the `http://host.docker.internal:8000/complete` just like the race status updating API.
