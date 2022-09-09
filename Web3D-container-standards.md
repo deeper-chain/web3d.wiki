@@ -29,6 +29,9 @@ If the race API encounters errors, you can post on `http://host.docker.internal:
   "msg": "Your custom error message which will be displayed on the DEP page"
 }
 ```
+
+Note: If you failed to race for the task, it is better to just quit the container since this won't get any work proof.
+
 Or if you race succuss, you can update the race status with the same API:
 ```json
 {
