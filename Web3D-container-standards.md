@@ -12,7 +12,7 @@ The mount path will be `/eth.keystore`
 # How to make a valid web3d container
 First, you need to make a `linux/arm64` container that accepts `--task_id={unit64}`, then you can start to check if this machine has the ability to complete your task, for example, when running a stress test task, one might want to only send task from the US, so he/she would check the region of the device first before continue to launch the requests.
 
-Then you need to race for the task using the previous got `task_id` by calling the `http://0.0.0.0:8000/race?task_id={uint64}` API.
+Then you need to race for the task using the previous got `task_id` by calling the `http://host.docker.internal:8000/race?task_id={uint64}` API.
 
 When race is success with 
 ```json
@@ -21,6 +21,10 @@ When race is success with
   "error": null
 }
 ```
+If the race API encounters errors, you can post on `http://host.docker.internal:8000/race` with a body looks like this:
+```
+{}
+```
 you are ready to do whatever your container is designed to do.
 
-After the job is finished, you need to call the `http://0.0.0.0:8000/complete?task_id={uint64}` API so that the contract is aware of the task completion.
+After the job is finished, you need to call the `http://host.docker.internal:8000/complete?task_id={uint64}` API so that the contract is aware of the task completion.
